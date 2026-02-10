@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mansi ❤️</title>
+<style>
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: pink;
+  overflow:hidden;
+}
+.screen{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  flex-direction:column;
+  text-align:center;
+}
+.hidden{display:none;}
+
+.envelope{
+  background:#fff;
+  padding:40px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+  cursor:pointer;
+}
+
+.letter{
+  background:#fff;
+  width:300px;
+  padding:25px;
+  border-radius:10px;
+  animation:fadeIn 1s;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff5fa2;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.hearts span{
+  position:absolute;
+  animation:float 6s infinite;
+  color:red;
+  font-size:20px;
+}
+
+@keyframes float{
+  0%{bottom:-10px;opacity:0}
+  50%{opacity:1}
+  100%{bottom:100vh;opacity:0}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.8)}
+  to{opacity:1}
+}
+
+.photo{
+  width:220px;
+  border-radius:15px;
+  margin:15px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- Screen 1 -->
+<div class="screen" id="screen1">
+  <div class="envelope" onclick="openLetter()">
+    <h2>For Mansi 💌</h2>
+    <p>Click to open</p>
+  </div>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen hidden" id="screen2">
+  <div class="letter">
+    <h3>Dear Mansi ❤️</h3>
+    <p>
+      Tum meri zindagi ka sabse pyaara hissa ho.  
+      Tumhari muskurahat meri duniya roshan kar deti hai.  
+      Aaj ka din sirf tumhara hai 💖
+    </p>
+    <p><b>11/02/2009</b></p>
+    <button onclick="openSurprise()">Tap for Surprise 🎁</button>
+  </div>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen hidden" id="screen3">
+  <h1>🎉 Happy Birthday Mansi 🎉</h1>
+  <img src="1000045519.jpg" class="photo">
+  <h2>🎂🕯️</h2>
+  <p>May your life be filled with love, smiles & dreams 💕</p>
+</div>
+
+<script>
+function openLetter(){
+  screen1.classList.add('hidden');
+  screen2.classList.remove('hidden');
+}
+
+function openSurprise(){
+  screen2.classList.add('hidden');
+  screen3.classList.remove('hidden');
+  createHearts();
+}
+
+function createHearts(){
+  for(let i=0;i<30;i++){
+    let heart=document.createElement('span');
+    heart.innerHTML='❤️';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.animationDuration=(Math.random()*3+3)+'s';
+    heart.className='hearts';
+    document.body.appendChild(heart);
+  }
+}
+</script>
+
+</body>
+</html>
